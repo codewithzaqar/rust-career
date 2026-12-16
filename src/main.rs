@@ -1,11 +1,17 @@
 fn main() {
-   let language: String = String::from("Rust");
-   let career_day: i32 = 2;
-   let learning: bool = true;
+    let first = 20;
+    let second = 5;
+    let bool = true;
 
-   println!("===== RUST DEVELOPER =====");
-   println!("Language: {}", language);
-   println!("Career Day: {}", career_day);
-   println!("Learning: {}", learning);
-   println!("==========================");
+    println!("===== RUST CALCULATOR =====");
+    println!("First Number: {}", first);
+    println!("Second Number: {}", second);
+
+    println!("Addition: {}", first + second);
+    println!("Subtraction: {}", first - second);
+    println!("Multiplication: {}", first * second);
+    println!("Division: {}", first / second);
+
+    println!("20 > 5: {}", first >= 20 && bool);
+    println!("===========================")
 }
