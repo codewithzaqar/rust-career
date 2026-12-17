@@ -1,17 +1,26 @@
 fn main() {
-    let first = 20;
-    let second = 5;
-    let bool = true;
+    let number: i32 = 7;
 
-    println!("===== RUST CALCULATOR =====");
-    println!("First Number: {}", first);
-    println!("Second Number: {}", second);
+    let status = if number > 0 {
+        "Positive"
+    } else if number < 0 {
+        "Negative"
+    } else {
+        "Zero"
+    };
 
-    println!("Addition: {}", first + second);
-    println!("Subtraction: {}", first - second);
-    println!("Multiplication: {}", first * second);
-    println!("Division: {}", first / second);
+    let kind = if number % 2 == 0 { "Even" } else { "Odd" };
 
-    println!("20 > 5: {}", first >= 20 && bool);
-    println!("===========================")
+    println!("===== RUST NUMBER ANALYZER =====");
+    println!();
+    println!("Number: {number}");
+    println!("Status: {status}");
+    println!("Type: {kind}");
+    println!();
+    println!("Counting:");
+    for i in 1..=10 {
+        println!("{i}");
+    }
+    println!();
+    println!("================================");
 }
