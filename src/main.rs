@@ -1,26 +1,25 @@
+fn add(a: i32, b: i32) -> i32 {
+    a + b
+}
+
+fn subtract(a: i32, b: i32) -> i32 {
+    a - b
+}
+
+fn multiply(a: i32, b: i32) -> i32 {
+    a * b
+}
+
+fn divide(a: i32, b: i32) -> i32 {
+    a / b
+}
+
 fn main() {
-    let number: i32 = 7;
+    let a = 20;
+    let b = 5;
 
-    let status = if number > 0 {
-        "Positive"
-    } else if number < 0 {
-        "Negative"
-    } else {
-        "Zero"
-    };
-
-    let kind = if number % 2 == 0 { "Even" } else { "Odd" };
-
-    println!("===== RUST NUMBER ANALYZER =====");
-    println!();
-    println!("Number: {number}");
-    println!("Status: {status}");
-    println!("Type: {kind}");
-    println!();
-    println!("Counting:");
-    for i in 1..=10 {
-        println!("{i}");
-    }
-    println!();
-    println!("================================");
+    println!("Addition: {}", add(a, b));
+    println!("Subtraction: {}", subtract(a, b));
+    println!("Multiplication: {}", multiply(a, b));
+    println!("Division: {}", divide(a, b));
 }
