@@ -1,25 +1,21 @@
-fn add(a: i32, b: i32) -> i32 {
-    a + b
-}
-
-fn subtract(a: i32, b: i32) -> i32 {
-    a - b
-}
-
-fn multiply(a: i32, b: i32) -> i32 {
-    a * b
-}
-
-fn divide(a: i32, b: i32) -> i32 {
-    a / b
-}
-
 fn main() {
-    let a = 20;
-    let b = 5;
+    let mut text = String::from("Rust Developer");
 
-    println!("Addition: {}", add(a, b));
-    println!("Subtraction: {}", subtract(a, b));
-    println!("Multiplication: {}", multiply(a, b));
-    println!("Division: {}", divide(a, b));
+    let original = {
+        let r1 = &text;
+        r1.clone()
+    };
+
+    {
+        let r2 = &mut text;
+        r2.push_str(" Career");
+    }
+
+    println!("===== OWNERSHIP MANAGER =====");
+    println!();
+    println!("Original: {}", original);
+    println!("Updated: {}", text);
+    println!();
+    println!("Status: Ownership maintained");
+    println!("=============================");
 }
