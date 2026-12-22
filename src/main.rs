@@ -1,28 +1,25 @@
-use std::collections::HashMap;
+use std::fs;
+
+fn read_file(path: &str) -> Result<String, std::io::Error> {
+    let content = fs::read_to_string(path)?;
+
+    Ok(content)
+}
 
 fn main() {
-    let mut contacts: Vec<String> = Vec::new();
+    println!("===== RUST FILE READER =====");
 
-    contacts.push(String::from("Alex"));
-    contacts.push(String::from("David"));
-    contacts.push(String::from("Zaqar"));
+    match read_file("hello.txt") {
+        Ok(content) => {
+            println!("File read successfully!");
+            println!("Content: {}", content);
+        }
 
-    println!("===== CONTACT MANAGER =====");
-
-    for contact in &contacts {
-        println!("Contact: {}", contact);
+        Err(error) => {
+            println!("Failed to read file!");
+            println!("Error: {}", error);
+        }
     }
-
-    println!("Total: {}", contacts.len());
-
-    let mut user = HashMap::new();
-
-    user.insert("name", "Zaqar");
-    user.insert("phone", "+374XXXXXXXX");
-
-    println!("User: {}", user["name"]);
-    println!("Phone: {}", user["phone"]);
 
     println!("============================");
 }
-
