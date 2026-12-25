@@ -1,11 +1,16 @@
-mod calculator {
-    pub fn add(a: i32, b: i32) -> i32 {
-        a + b
-    }
+struct User<'a> {
+    name: &'a str,
+    role: &'a str,
 }
 
-use calculator::add;
-
 fn main() {
-    println!("Result: {}", add(10, 5));
+    let name = "Zaqar";
+    let role = "Rust Developer";
+
+    let user = User {
+        name,
+        role,
+    };
+
+    println!("{} - {}", user.name, user.role);
 }
